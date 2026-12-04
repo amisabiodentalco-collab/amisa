@@ -17,3 +17,22 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
+  AmisAHUBUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: AmisAHUB
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.amisabc.amisahub.uitests
+        SWIFT_VERSION: "5.0"
+schemes:
+  AmisAHUB:
+    build:
+      targets:
+        AmisAHUB: all
+    test:
+      targets:
+        - AmisAHUBUITests
