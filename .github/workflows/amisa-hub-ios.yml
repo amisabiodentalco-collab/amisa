@@ -26,3 +26,13 @@ jobs:
         with:
           name: AmisA-HUB-iOS-simulator
           path: ios-hub/build/Build/Products/Debug-iphonesimulator/AmisAHUB.app
+      - name: Run simulator UI tests
+        working-directory: ios-hub
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k in sorted(d,reverse=True) for x in d[k] if x["name"].startswith("iPhone")))')
+          xcodebuild -project AmisAHUB.xcodeproj -scheme AmisAHUB -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath build -resultBundlePath SmokeTests.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iOS-smoke-test-results
+          path: ios-hub/SmokeTests.xcresult
