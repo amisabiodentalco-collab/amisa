@@ -1,0 +1,28 @@
+name: AmisA HUB iOS unsigned build
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/amisa-hub-ios-release]
+    paths:
+      - 'ios-hub/**'
+      - '.github/workflows/amisa-hub-ios.yml'
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        working-directory: ios-hub
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build unsigned simulator app
+        working-directory: ios-hub
+        run: |
+          xcodebuild -project AmisAHUB.xcodeproj -scheme AmisAHUB -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AmisA-HUB-iOS-simulator
+          path: ios-hub/build/Build/Products/Debug-iphonesimulator/AmisAHUB.app
