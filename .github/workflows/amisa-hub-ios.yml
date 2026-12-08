@@ -13,6 +13,14 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare original AmisA app icons
+        working-directory: ios-hub
+        run: |
+          mkdir -p Sources/Assets.xcassets/AppIcon.appiconset
+          unzip -j -o Sources/87c60dd8a515d6336382929de9c58b76_AmisA-iOS-AppIcons.zip '*.png' Contents.json -d Sources/Assets.xcassets/AppIcon.appiconset
+          printf '%s\n' '{"info":{"author":"xcode","version":1}}' > Sources/Assets.xcassets/Contents.json
+          test -f Sources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png
+          rm Sources/87c60dd8a515d6336382929de9c58b76_AmisA-iOS-AppIcons.zip
       - name: Generate Xcode project
         working-directory: ios-hub
         run: |
